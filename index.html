@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Grade 6 Unit 9: Computer Buddy Activity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Light Adventure Theme */
+  :root{
+    --bg:#f7fafc; /* Pale Gray/White */
+    --card:#ffffff; /* White Card */
+    --accent:#3182ce; /* Deep Blue (Professional/Friendly) */
+    --secondary:#f6ad55; /* Orange Accent */
+    --text:#111827; /* Dark text */
+    --shadow: 0 6px 18px rgba(49, 130, 206, .3);
+    /* Default font for English/International text */
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.6; padding:28px;
+    overflow-x: hidden;
+  }
+  /* Sinhala Font Setting */
+  body.lang-sin, body.lang-sin .wrap{
+    font-family: 'Noto Sans Sinhala', sans-serif !important;
+  }
+  .wrap{ max-width:1000px; margin:0 auto; position: relative; z-index: 10; }
+  header{ text-align:center; margin-bottom:30px; }
+  h1{ margin:0; font-size:3rem; color:var(--accent); text-shadow: none; }
+  p.lead{ margin-top:10px; color:#4a5568; font-style:italic; font-size: 1.2rem; }
+  
+  h2{ 
+    font-size: 2.2rem; 
+    color: var(--accent); 
+    text-align: center;
+    border-bottom: 2px solid #e2e8f0; 
+    padding-bottom: 10px; 
+    margin-top: 35px;
+  }
+  .score-display{ 
+    text-align: center; 
+    font-size: 1.8rem; 
+    font-weight: 900; 
+    color: var(--secondary); 
+    margin-bottom: 20px;
+    text-shadow: none;
+  }
+
+  /* Student Info */
+  .student-info { margin-bottom: 20px; text-align: left; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .student-info label { display: block; margin-bottom: 5px; font-weight: 700; color: var(--accent); }
+  .student-info input { 
+    padding: 10px; 
+    border-radius: 8px; 
+    border: 2px solid var(--accent);
+    background: #f0f4f8; 
+    color: var(--text); 
+    width: 100%; 
+    font-size: 1.1rem; 
+    box-sizing: border-box;
+  }
+  #lang-toggle {
+    position: fixed; top: 10px; right: 10px; z-index: 300;
+    padding: 8px 12px; font-size: 0.9rem;
+  }
+
+  /* Activity Card Styling */
+  .activity-card{ 
+    background:var(--card); 
+    padding:25px; 
+    border-radius:15px; 
+    box-shadow:var(--shadow); 
+    margin-bottom: 40px;
+    border: 1px solid #e2e8f0;
+  }
+  .question-title { font-size: 1.3rem; color: #4a5568; margin-bottom: 15px; }
+
+  /* Buttons */
+  button {
+    background:var(--accent); 
+    color:white; 
+    border:0; 
+    padding:10px 18px; 
+    border-radius:25px; 
+    cursor:pointer;
+    font-weight:700; 
+    transition: transform 0.1s, background 0.3s; 
+    box-shadow: 0 4px 0 #2c5282; 
+    font-size: 1rem;
+    margin: 5px;
+  }
+  button:hover { background: #2c5282; }
+  button:active { transform: translateY(4px); box-shadow: 0 0 0 #2c5282; }
+  
+  /* Quiz 1: Matching */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  .match-item { 
+    padding: 15px; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 10px; 
+    text-align: center; 
+    cursor: pointer;
+    background: #f0f4f8; /* Light gray background for items */
+    transition: all 0.2s;
+    font-weight: 600;
+  }
+  .match-item.task { color: var(--secondary); border-color: var(--secondary); }
+  .match-item.device { color: var(--accent); border-color: var(--accent); }
+  .match-item.selected { 
+    transform: scale(1.05); 
+    box-shadow: 0 0 10px rgba(49, 130, 206, .5);
+    border-color: var(--accent);
+  }
+  .match-item.correct-match { background: #48bb78; color: white; border-color: #38a169; }
+
+  /* Quiz 2: Drag and Drop Styles */
+  .drag-pool { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 10px; 
+    margin-bottom: 25px; 
+    padding: 15px;
+    border: 2px dashed #cbd5e0;
+    border-radius: 10px;
+    background: #f0f4f8;
+  }
+  .drag-item {
+    padding: 10px 15px; 
+    background: var(--secondary); 
+    color: var(--text); 
+    border-radius: 20px; 
+    cursor: grab; 
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .drag-item.drag-correct { background: #48bb78; color: white; cursor: default; }
+  .drag-item.dragging { opacity: 0.5; }
+
+  .fill-in-sentence { 
+    font-size: 1.1rem; 
+    margin-bottom: 15px; 
+    display: flex; 
+    flex-wrap: wrap; 
+    align-items: center;
+    border-bottom: 1px dashed #e2e8f0;
+    padding-bottom: 8px;
+  }
+  .drop-slot {
+    display: inline-block; 
+    width: 120px; 
+    height: 35px; 
+    border: 2px dashed var(--accent); 
+    background: #e2e8f0; 
+    border-radius: 5px;
+    margin: 0 8px; 
+    text-align: center; 
+    line-height: 35px;
+    transition: background 0.2s, border-color 0.2s;
+    font-weight: 700;
+    color: #4a5568;
+  }
+  .drop-slot.drag-over { background: #bee3f8; border-color: #3182ce; }
+  .drop-slot.correct { background: #48bb78; border-color: #38a169; color: white; }
+  .drop-slot.incorrect { background: #f56565; border-color: #c53030; color: white; }
+
+  /* Quiz 3: Ordering */
+  .order-list { list-style: none; padding: 0; }
+  .order-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #f0f4f8;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .order-controls button { 
+    margin: 0 5px; 
+    padding: 5px 10px; 
+    font-size: 0.8rem; 
+    background: #63b3ed; 
+    box-shadow: 0 3px 0 #4299e1; 
+  }
+  .order-controls button:active { box-shadow: 0 0 0 #4299e1; }
+
+  /* Quiz 4 & 5: T/F and MC (updated colors) */
+  .tf-question, .mc-option { 
+    padding: 10px; 
+    border-bottom: 1px dashed #e2e8f0; 
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+  }
+  .tf-question .tf-buttons button, .mc-option button { 
+    padding: 6px 14px; 
+    font-size: 0.9rem; 
+    box-shadow: none; 
+    background: #edf2f7; 
+    color: var(--text); 
+    border: 1px solid #cbd5e0;
+  }
+  .tf-question .tf-buttons button:hover, .mc-option button:hover:not(:disabled) { background: #e2e8f0; }
+  
+  .tf-question .tf-buttons button.tf-correct, .mc-option button.mc-correct { background: #48bb78; color: white; }
+  .tf-question .tf-buttons button.tf-incorrect, .mc-option button.mc-incorrect { background: #f56565; color: white; }
+  .mc-option button.mc-selected { background: var(--accent); color: white; }
+  .tf-question .tf-buttons button.tf-selected { background: var(--accent); color: white; }
+
+  /* Floating Clues - Prominence Increased */
+  .floating-item {
+    position: fixed; font-size: 30px; cursor: pointer;
+    animation: float 10s infinite ease-in-out;
+    transition: transform 0.1s, opacity 0.5s;
+    z-index: 100; 
+    color: var(--accent); /* Changed to primary blue accent */
+    text-shadow: 0 0 5px rgba(49, 130, 206, 0.5); /* Updated shadow for better contrast */
+  }
+  @keyframes float {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(20px, 30px); }
+    100% { transform: translate(0, 0); }
+  }
+  /* Specific Floater Positions */
+  #floater1 { top: 50px; left: 10%; animation-duration: 8s; }
+  #floater2 { top: 200px; right: 5%; animation-duration: 12s; }
+  #floater3 { bottom: 150px; left: 5%; animation-duration: 9s; }
+  #floater4 { top: 100px; right: 20%; animation-duration: 15s; }
+  #floater5 { bottom: 50px; right: 10%; animation-duration: 7s; }
+  #floater6 { top: 300px; left: 15%; animation-duration: 11s; }
+  #floater7 { bottom: 250px; right: 20%; animation-duration: 8.5s; }
+  #floater8 { top: 450px; left: 5%; animation-duration: 10s; }
+  #floater9 { bottom: 350px; left: 15%; animation-duration: 13s; }
+  #floater10 { top: 50px; right: 50%; animation-duration: 9.5s; }
+  #floater11 { bottom: 50px; left: 50%; animation-duration: 7.5s; }
+  #floater12 { top: 350px; right: 40%; animation-duration: 11.5s; }
+  
+  #clue-box {
+    position: fixed; bottom: 20px; right: 20px; z-index: 200; 
+    background: var(--accent); color: white; 
+    padding: 15px; border-radius: 10px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    display: none; max-width: 300px; font-size: 1.1rem;
+    border: 3px solid white; font-weight: 700;
+  }
+  
+  /* Print Styles (Simplified for saving/printing) */
+  @media print {
+    body { background-color: #fff; color: #000; padding: 10px; }
+    .wrap { max-width: 100%; }
+    #lang-toggle, .floating-item, #clue-box, button, .tf-buttons, .order-controls, .drag-pool { display: none !important; }
+    .activity-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; background: #fff; }
+    h1, h2 { color: #000; text-shadow: none; border-bottom-color: #000; }
+    .score-display { color: #000; text-shadow: none; }
+    .student-info input { border: 1px solid #000; background: #fff; color: #000; }
+    /* Display answers for teacher marking */
+    .feedback, .match-item.correct-match, .drop-slot.correct, .tf-question, .mc-option { display: block !important; color: #000 !important; background: #e0f2fe !important; border: 1px dashed #000; margin-top: 5px; }
+    .drop-slot { border: 1px solid #000 !important; background: #eee !important; color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+  <button id="lang-toggle" onclick="toggleLanguage()">
+    සිංහල / English
+  </button>
+  
+  <div class="wrap" id="quiz-wrap">
+    <header>
+      <h1 data-en="Computer Buddy Adventure!" data-sin="පරිගණක යාළුවාගේ වික්‍රමය!"></h1>
+      <p class="lead" data-en="Match the device to the mission and earn your stars!" data-sin="උපකරණය මෙහෙයුමට ගලපා ඔබේ තරු උපයන්න!"></p>
+      
+      <div class="student-info">
+        <label for="student-name" data-en="Student Name:" data-sin="ශිෂ්‍යයාගේ නම:"></label>
+        <input type="text" id="student-name" data-en-placeholder="Enter your name" data-sin-placeholder="ඔබේ නම ඇතුලත් කරන්න">
+      </div>
+
+      <div class="score-display" id="global-score" data-en="Total Score: 0 Stars ⭐" data-sin="මුළු ලකුණු: තරු 0 ⭐"></div>
+    </header>
+
+    <div id="floater1" class="floating-item" onclick="showClue(0)">⭐</div>
+    <div id="floater2" class="floating-item" onclick="showClue(1)">🌌</div>
+    <div id="floater3" class="floating-item" onclick="showClue(2)">🪐</div>
+    <div id="floater4" class="floating-item" onclick="showClue(3)"> comet</div>
+    <div id="floater5" class="floating-item" onclick="showClue(4)">🚀</div>
+    <div id="floater6" class="floating-item" onclick="showClue(5)">🛰️</div>
+    <div id="floater7" class="floating-item" onclick="showClue(6)">💫</div>
+    <div id="floater8" class="floating-item" onclick="showClue(7)">👾</div>
+    <div id="floater9" class="floating-item" onclick="showClue(8)">🛸</div>
+    <div id="floater10" class="floating-item" onclick="showClue(9)">🥇</div>
+    <div id="floater11" class="floating-item" onclick="showClue(10)">🥈</div>
+    <div id="floater12" class="floating-item" onclick="showClue(11)">🥉</div>
+
+    <div id="clue-box" style="display:none"></div>
+
+    <main>
+      
+      <section class="activity-card">
+        <h2 data-en="1. Buddy Match Mission (5 Questions)" data-sin="1. යාළුවා ගැලපීමේ මෙහෙයුම (ප්‍රශ්න 5)"></h2>
+        <p class="question-title" data-en="Click one Task and one Device to make a match! (20 Points per match)" data-sin="ගැලපීමක් කිරීමට එක් කාර්යයක් සහ එක් උපකරණයක් තෝරන්න! (ගැලපීමකට ලකුණු 20යි)"></p>
+        <div class="match-grid" id="quiz1-match-grid">
+          <div class="task-col">
+            <div class="match-item task" data-match="Laptop" data-en="Writing a long homework report" data-sin="දිගු ගෙදර වැඩ වාර්තාවක් ලිවීම"></div>
+            <div class="match-item task" data-match="Desktop" data-en="Drawing a huge birthday card" data-sin="විශාල උපන් දින කාඩ්පතක් ඇඳීම"></div>
+            <div class="match-item task" data-match="Tablet" data-en="Taking field notes on a school trip" data-sin="පාසල් ගමනකදී ක්ෂේත්‍ර සටහන් ගැනීම"></div>
+            <div class="match-item task" data-match="Smartphone" data-en="Timing a race on the playground" data-sin="ක්‍රීඩා පිටියේ තරඟයක් සඳහා කාලය මැනීම"></div>
+            <div class="match-item task" data-match="Desktop" data-en="Video editing for a school project" data-sin="පාසල් ව්‍යාපෘතියක් සඳහා වීඩියෝ සංස්කරණය"></div>
+          </div>
+          <div class="device-col">
+            <div class="match-item device" data-device="Laptop" data-en="Laptop 💻" data-sin="ලැප්ටොප් 💻"></div>
+            <div class="match-item device" data-device="Desktop" data-en="Desktop 🖥️" data-sin="ඩෙස්ක්ටොප් 🖥️"></div>
+            <div class="match-item device" data-device="Tablet" data-en="Tablet 🗒️" data-sin="ටැබ්ලටය 🗒️"></div>
+            <div class="match-item device" data-device="Smartphone" data-en="Smartphone 📱" data-sin="ස්මාර්ට්ෆෝන් 📱"></div>
+            <div class="match-item device" data-device="Desktop-2" data-en="Desktop (Power)" data-sin="ඩෙස්ක්ටොප් (බලය)"></div>
+          </div>
+        </div>
+        <div id="quiz1-feedback" class="feedback" style="display:none"></div>
+        <button onclick="checkQuiz1()" class="check-button" data-en="Check Match" data-sin="ගැලපීම පරීක්ෂා කරන්න">Check Match</button>
+      </section>
+      
+      <section class="activity-card">
+        <h2 data-en="2. Missing Power-Word Quiz (5 Questions)" data-sin="2. අතුරුදහන් බලය-වචන ඇද දමන්න (ප්‍රශ්න 5)"></h2>
+        <p class="question-title" data-en="Drag the correct word to fill the slot." data-sin="නිවැරදි වචනය හිස් තැනට ඇදගෙන යන්න."></p>
+
+        <div id="quiz2-drag-pool" class="drag-pool">
+            <div class="drag-item" data-value="Desktop" draggable="true" data-en="Desktop" data-sin="ඩෙස්ක්ටොප්">Desktop</div>
+            <div class="drag-item" data-value="Smartphone" draggable="true" data-en="Smartphone" data-sin="ස්මාර්ට්ෆෝන්">Smartphone</div>
+            <div class="drag-item" data-value="Laptop" draggable="true" data-en="Laptop" data-sin="ලැප්ටොප්">Laptop</div>
+            <div class="drag-item" data-value="Tablets" draggable="true" data-en="Tablets" data-sin="ටැබ්ලට්">Tablets</div>
+            <div class="drag-item" data-value="Task" draggable="true" data-en="Task" data-sin="කාර්යය">Task</div>
+        </div>
+        
+        <div class="fill-in-sentence" data-answer="Desktop" data-en="1. The largest screen belongs to the [SLOT]." data-sin="1. විශාලතම තිරය හිමි වන්නේ [SLOT] ටය."></div>
+        <div class="fill-in-sentence" data-answer="Smartphone" data-en="2. The most portable device is the [SLOT]." data-sin="2. වඩාත්ම රැගෙන යා හැකි උපකරණය වන්නේ [SLOT] ය."></div>
+        <div class="fill-in-sentence" data-answer="Laptop" data-en="3. A [SLOT] has a built-in keyboard." data-sin="3. [SLOT] සතුව built-in keyboard එකක් ඇත."></div>
+        <div class="fill-in-sentence" data-answer="Tablets" data-en="4. [SLOT] are great for reading digital books." data-sin="4. [SLOT] ඩිජිටල් පොත් කියවීමට විශිෂ්ටයි."></div>
+        <div class="fill-in-sentence" data-answer="Task" data-en="5. You should always choose a computer based on the [SLOT] you need to complete." data-sin="5. ඔබ පරිගණකයක් තෝරාගත යුත්තේ සැමවිටම [SLOT] මත පදනම්වයි."></div>
+        
+        <div id="quiz2-feedback" class="feedback" style="display:none"></div>
+        <button onclick="checkQuiz2()" class="check-button" data-en="Check All 5 Answers" data-sin="පිළිතුරු 5ම පරීක්ෂා කරන්න">Check All 5 Answers</button>
+      </section>
+
+      <section class="activity-card">
+        <h2 data-en="3. Portability Order Challenge (1 Question)" data-sin="3. රැගෙන යා හැකි බවේ අභියෝගය (ප්‍රශ්න 1)"></h2>
+        <p class="question-title" data-en="Arrange the devices from LEAST Portable (Top) to MOST Portable (Bottom). Use the Up/Down buttons. (100 Points)" data-sin="උපකරණ අවම වශයෙන් රැගෙන යා හැකි (ඉහළ) සිට උපරිම වශයෙන් රැගෙන යා හැකි (පහළ) ලෙස සකසන්න. (ලකුණු 100යි)"></p>
+        <ul id="order-list" class="order-list">
+          <li data-value="Tablet" data-en="Tablet 🗒️" data-sin="ටැබ්ලටය 🗒️"></li>
+          <li data-value="Desktop" data-en="Desktop 🖥️" data-sin="ඩෙස්ක්ටොප් 🖥️"></li>
+          <li data-value="Smartphone" data-en="Smartphone 📱" data-sin="ස්මාර්ට්ෆෝන් 📱"></li>
+          <li data-value="Laptop" data-en="Laptop 💻" data-sin="ලැප්ටොප් 💻"></li>
+        </ul>
+        <div id="quiz3-feedback" class="feedback" style="display:none"></div>
+        <button onclick="checkQuiz3()" class="check-button" data-en="Check Order" data-sin="පිළිවෙල පරීක්ෂා කරන්න">Check Order</button>
+      </section>
+
+      <section class="activity-card">
+        <h2 data-en="4. Star-Fact Check (10 Questions)" data-sin="4. තරු-කරුණු පරීක්ෂාව (ප්‍රශ්න 10)"></h2>
+        <p class="question-title" data-en="Click True or False for each statement. (10 Points per correct answer)" data-sin="සෑම ප්‍රකාශයක් සඳහාම True හෝ False ක්ලික් කරන්න. (නිවැරදි පිළිතුරකට ලකුණු 10යි)"></p>
+        
+        <div id="quiz4-questions">
+          <div class="tf-question" data-answer="False" data-en="1. A Smartphone is better for heavy video editing than a Desktop." data-sin="1. Desktop එකකට වඩා Smartphone එකක් බරපතල වීඩියෝ සංස්කරණය සඳහා හොඳයි."></div>
+          <div class="tf-question" data-answer="True" data-en="2. Battery life is a major factor when choosing a Laptop." data-sin="2. Laptop එකක් තෝරා ගැනීමේදී බැටරි ආයු කාලය ප්‍රධාන සාධකයකි."></div>
+          <div class="tf-question" data-answer="True" data-en="3. A Tablet is generally lighter than a Laptop." data-sin="3. Tablet එකක් සාමාන්‍යයෙන් Laptop එකකට වඩා සැහැල්ලුයි."></div>
+          <div class="tf-question" data-answer="True" data-en="4. Desktops require an external monitor and keyboard." data-sin="4. Desktops සඳහා බාහිර මොනිටරයක් ​​සහ යතුරු පුවරුවක් අවශ්‍ය වේ."></div>
+          <div class="tf-question" data-answer="True" data-en="5. A Desktop is usually cheaper to upgrade than a Laptop." data-sin="5. Desktop එකක් සාමාන්‍යයෙන් Laptop එකකට වඩා වැඩිදියුණු කිරීමට ලාභදායී වේ."></div>
+          <div class="tf-question" data-answer="True" data-en="6. Portability is how easy it is to carry a device." data-sin="6. රැගෙන යා හැකි බව යනු උපකරණයක් රැගෙන යාමට කොතරම් පහසුද යන්නයි."></div>
+          <div class="tf-question" data-answer="True" data-en="7. The Smartphone is the easiest device to lose." data-sin="7. Smartphone එක පහසුවෙන්ම නැති විය හැකි උපකරණයයි."></div>
+          <div class="tf-question" data-answer="False" data-en="8. All modern computers have touch screens." data-sin="8. සියලුම නවීන පරිගණක වල ​​touch screen ඇත."></div>
+          <div class="tf-question" data-answer="True" data-en="9. A Laptop is designed to be used on your lap." data-sin="9. A Laptop is designed to be used on your lap."></div>
+          <div class="tf-question" data-answer="True" data-en="10. The main component of a Tablet is the touch screen." data-sin="10. Tablet එකක ප්‍රධාන අංගය වන්නේ touch screen එකයි."></div>
+        </div>
+        
+        <div id="quiz4-feedback" class="feedback" style="display:none"></div>
+        <button onclick="checkQuiz4()" class="check-button" data-en="Check All 10 Facts" data-sin="කරුණු 10ම පරීක්ෂා කරන්න">Check All 10 Facts</button>
+      </section>
+
+      <section class="activity-card">
+        <h2 data-en="5. Choose Your Mission (4 Questions)" data-sin="5. ඔබේ මෙහෙයුම තෝරන්න (ප්‍රශ්න 4)"></h2>
+        <p class="question-title" data-en="Select the best answer for each scenario. (25 Points per correct answer)" data-sin="සෑම අවස්ථාවක් සඳහාම හොඳම පිළිතුර තෝරන්න. (නිවැරදි පිළිතුරකට ලකුණු 25යි)"></p>
+        
+        <div id="quiz5-questions">
+          <div class="mc-option" data-answer="Power" data-en-q="1. What is the main advantage of a Desktop?" data-sin-q="1. Desktop එකක ප්‍රධාන වාසිය කුමක්ද?">
+            <button data-value="Power" data-en="Power" data-sin="බලය"></button>
+            <button data-value="Portability" data-en="Portability" data-sin="රැගෙන යා හැකි බව"></button>
+            <button data-value="Price" data-en="Lowest Price" data-sin="අඩුම මිල"></button>
+          </div>
+          <div class="mc-option" data-answer="Tablet" data-en-q="2. Which device is best for drawing using your finger/stylus?" data-sin-q="2. ඔබේ ඇඟිල්ල/stylus භාවිතයෙන් ඇඳීමට වඩාත් සුදුසු උපකරණය කුමක්ද?">
+            <button data-value="Desktop" data-en="Desktop" data-sin="ඩෙස්ක්ටොප්"></button>
+            <button data-value="Laptop" data-en="Laptop" data-sin="ලැප්ටොප්"></button>
+            <button data-value="Tablet" data-en="Tablet" data-sin="ටැබ්ලටය"></button>
+          </div>
+          <div class="mc-option" data-answer="Laptop" data-en-q="3. Which device is considered 'Medium' in terms of portability?" data-sin-q="3. රැගෙන යා හැකි බව අනුව 'සාමාන්‍ය' ලෙස සලකනු ලබන උපකරණය කුමක්ද?">
+            <button data-value="Desktop" data-en="Desktop" data-sin="ඩෙස්ක්ටොප්"></button>
+            <button data-value="Laptop" data-en="Laptop" data-sin="ලැප්ටොප්"></button>
+            <button data-value="Smartphone" data-en="Smartphone" data-sin="ස්මාර්ට්ෆෝන්"></button>
+          </div>
+          <div class="mc-option" data-answer="Smartphone" data-en-q="4. Which device often uses mobile data (SIM card) to connect to the internet?" data-sin-q="4. අන්තර්ජාලයට සම්බන්ධ වීමට බොහෝ විට ජංගම දත්ත (SIM කාඩ්පත) භාවිතා කරන්නේ කුමන උපාංගයද?">
+            <button data-value="Desktop" data-en="Desktop" data-sin="ඩෙස්ක්ටොප්"></button>
+            <button data-value="Laptop" data-en="Laptop" data-sin="ලැප්ටොප්"></button>
+            <button data-value="Smartphone" data-en="Smartphone" data-sin="ස්මාර්ට්ෆෝන්"></button>
+          </div>
+        </div>
+        
+        <div id="quiz5-feedback" class="feedback" style="display:none"></div>
+        <button onclick="checkQuiz5()" class="check-button" data-en="Check All 4 Scenarios" data-sin="අවස්ථා 4ම පරීක්ෂා කරන්න">Check All 4 Scenarios</button>
+      </section>
+
+      <div style="text-align:center; margin-top: 50px;">
+        <button onclick="window.print()" class="check-button" data-en="🖨️ Print / Save as PDF" data-sin="🖨️ මුද්‍රණය කරන්න / PDF ලෙස සුරකින්න">🖨️ Print / Save as PDF</button>
+        <button onclick="document.documentElement.scrollTop=0" data-en="Back to Top" data-sin="උඩට යන්න">Back to Top</button>
+      </div>
+      
+    </main>
+  </div>
+  
+  <script>
+    let globalScore = 0;
+    let currentLang = 'en';
+    let quiz1SolvedCount = 0;
+    
+    // 12 Clues for the floating items
+    const clueData = [
+      { en: "Clue: Think about the biggest screen size for Q1.", sin: "ඉඟිය: Q1 සඳහා විශාලතම තිර ප්‍රමාණය ගැන සිතන්න." },
+      { en: "Clue: The best choice for power is never portable. (Quiz 2)", sin: "ඉඟිය: බලය සඳහා හොඳම තේරීම රැගෙන යා හැකි එකක් නොවේ. (Q2)" },
+      { en: "Clue: Portability starts with the hardest-to-carry device (Desktop). (Quiz 3)", sin: "ඉඟිය: රැගෙන යා හැකි බව ආරම්භ වන්නේ රැගෙන යාමට අමාරුම උපකරණයෙනි (Desktop). (Q3)" },
+      { en: "Clue: Check the True/False statements carefully! Some are tricky!", sin: "ඉඟිය: True/False ප්‍රකාශ හොඳින් පරීක්ෂා කරන්න! සමහර ඒවා උපක්‍රමශීලීයි!" },
+      { en: "Clue: A Tablet is like a big phone but better for work. (Q5)", sin: "ඉඟිය: Tablet එකක් ලොකු phone එකක් වගේ, නමුත් වැඩ සඳහා වඩා හොඳයි. (Q5)" },
+      { en: "Clue: Only one device category MUST have a separate monitor.", sin: "ඉඟිය: එක් උපකරණ කාණ්ඩයකට පමණක් වෙනම මොනිටරයක් ​​තිබිය යුතුය." },
+      { en: "Clue: Remember the two Desktop answers in the matching quiz!", sin: "ඉඟිය: ගැලපීමේ ප්‍රශ්නාවලියේ ඇති ඩෙස්ක්ටොප් පිළිතුරු දෙක මතක තබා ගන්න!" },
+      { en: "Clue: The task determines the buddy. Not the price!", sin: "ඉඟිය: කාර්යය යාළුවා තීරණය කරයි. මිල නෙවෙයි!" },
+      { en: "Clue: Keyboards make writing reports faster than fingers.", sin: "ඉඟිය: ඇඟිලිවලට වඩා යතුරු පුවරු වාර්තා ලිවීම වේගවත් කරයි." },
+      { en: "Clue: A SIM card is for calling and quick internet anywhere.", sin: "ඉඟිය: SIM කාඩ්පතක් ඕනෑම තැනක ඇමතීමට සහ ඉක්මන් අන්තර්ජාලය සඳහා වේ." },
+      { en: "Clue: 'Medium' portability means you can carry it, but it's a bit heavy.", sin: "ඉඟිය: 'සාමාන්‍ය' රැගෙන යා හැකි බව යනු ඔබට එය රැගෙන යා හැකි නමුත් එය තරමක් බරයි." },
+      { en: "Clue: Only one device is specifically designed for drawing with a stylus/finger.", sin: "ඉඟිය: stylus/ඇඟිල්ලෙන් ඇඳීම සඳහා විශේෂයෙන් නිර්මාණය කර ඇත්තේ එක් උපකරණයක් පමණි." }
+    ];
+
+    // --- Utility Functions ---
+
+    /** Updates the score display. */
+    function updateScore(points) {
+      globalScore += points;
+      const scoreEl = document.getElementById('global-score');
+      scoreEl.textContent = `${currentLang === 'en' ? 'Total Score: ' : 'මුළු ලකුණු: '} ${globalScore} ${currentLang === 'en' ? 'Stars' : 'තරු'} ⭐`;
+      scoreEl.style.transform = 'scale(1.1)';
+      setTimeout(() => scoreEl.style.transform = 'scale(1.0)', 100);
+    }
+    
+    /** Displays a clue when a floater is clicked. */
+    function showClue(index) {
+      const clue = clueData[index];
+      const clueBox = document.getElementById('clue-box');
+      
+      clueBox.textContent = currentLang === 'en' ? clue.en : clue.sin;
+      clueBox.style.display = 'block';
+      clueBox.style.opacity = '1';
+
+      // Deduct points for a clue
+      if (globalScore >= 10) updateScore(-10);
+
+      // Hide the box after 5 seconds
+      clearTimeout(clueBox.timer);
+      clueBox.timer = setTimeout(() => {
+        clueBox.style.opacity = '0';
+        setTimeout(() => clueBox.style.display = 'none', 500);
+      }, 5000);
+    }
+
+    /** Updates all text content for bilingual support. */
+    function updateBilingualContent() {
+      const allElements = document.querySelectorAll('[data-en], [data-sin], [data-en-q], [data-sin-q]');
+      
+      // Update body class for font styling
+      document.body.className = `lang-${currentLang}`;
+
+      allElements.forEach(el => {
+        let translation = el.getAttribute(`data-${currentLang}`);
+        
+        // 1. Handle regular text, buttons, and matching items
+        if (el.tagName !== 'INPUT' && !el.classList.contains('tf-question') && !el.classList.contains('mc-option') && translation) {
+             el.textContent = translation;
+        }
+
+        // 2. Handle input placeholder
+        if (el.tagName === 'INPUT' && el.id === 'student-name') {
+             el.placeholder = el.getAttribute(`data-${currentLang}-placeholder`);
+        }
+        
+        // 3. Handle True/False and Multiple Choice questions (prepending text node)
+        if (el.classList.contains('tf-question') || el.classList.contains('mc-option')) {
+            const attrName = el.classList.contains('tf-question') ? `data-${currentLang}` : `data-${currentLang}-q`;
+            const newText = el.getAttribute(attrName);
+            // Replace the first child node (which is the question text)
+            if (el.firstChild && el.firstChild.nodeType === 3) {
+                 el.firstChild.nodeValue = newText;
+            }
+        }
+        
+        // 4. Handle Drag-and-Drop pool items
+        if (el.classList.contains('drag-item')) {
+             el.textContent = el.getAttribute(`data-${currentLang}`);
+        }
+
+        // 5. Handle Drag-and-Drop sentences (replacing [SLOT] with the actual droppable element)
+        if (el.classList.contains('fill-in-sentence')) {
+            const template = el.getAttribute(`data-${currentLang}`);
+            const textParts = template.split('[SLOT]');
+            
+            // Rebuild the element's content, maintaining any solved state
+            const droppedValue = el.dataset.droppedValue;
+            const droppedText = el.dataset.droppedText;
+            const isSolved = el.dataset.solved === 'true';
+
+            el.innerHTML = '';
+            
+            // Add the first part of the sentence
+            el.appendChild(document.createTextNode(textParts[0]));
+            
+            // Add the drop slot
+            let slot = document.createElement('span');
+            slot.className = 'drop-slot';
+            slot.textContent = currentLang === 'en' ? 'Drop Here' : 'මෙතනට දමන්න';
+            slot.setAttribute('ondragover', 'allowDrop(event)');
+            slot.setAttribute('ondrop', 'drop(event)');
+            slot.setAttribute('ondragleave', 'dragLeave(event)');
+            slot.setAttribute('ondragenter', 'dragEnter(event)');
+
+            // If solved, re-render the dropped word
+            if (droppedValue && droppedText) {
+                slot.textContent = droppedText;
+                if(isSolved) slot.classList.add('correct');
+            }
+
+            el.appendChild(slot);
+            
+            // Add the second part of the sentence
+            if (textParts[1]) {
+                el.appendChild(document.createTextNode(textParts[1]));
+            }
+        }
+      });
+
+      updateScore(0); // Refresh score text
+      document.getElementById('lang-toggle').textContent = currentLang === 'en' ? 'සිංහල / English' : 'English / සිංහල';
+      updateListItemControls(); // Re-render ordering buttons
+      updateTFButtons(); // Update T/F button text
+    }
+
+    /** Toggles the language. */
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'sin' : 'en';
+      updateBilingualContent();
+    }
+
+    // --- Quiz 1: Matching Logic (5 Questions) ---
+    let selectedTask = null;
+    let selectedDevice = null;
+    
+    document.querySelectorAll('#quiz1-match-grid .match-item').forEach(item => {
+      item.addEventListener('click', function() {
+        if (this.classList.contains('correct-match') || quiz1SolvedCount === 5) return;
+
+        if (this.classList.contains('task')) {
+          if (selectedTask) selectedTask.classList.remove('selected');
+          selectedTask = this;
+        } else if (this.classList.contains('device')) {
+          if (selectedDevice) selectedDevice.classList.remove('selected');
+          selectedDevice = this;
+        }
+        
+        this.classList.add('selected');
+      });
+    });
+
+    function checkQuiz1() {
+      const feedbackEl = document.getElementById('quiz1-feedback');
+      feedbackEl.style.display = 'block';
+
+      if (quiz1SolvedCount === 5) {
+          feedbackEl.className = 'feedback correct';
+          feedbackEl.textContent = currentLang === 'en' ? "All 5 matches complete! Mission success!" : "ගැලපීම් 5ම සම්පූර්ණයි! මෙහෙයුම සාර්ථකයි!";
+          return;
+      }
+      if (!selectedTask || !selectedDevice) {
+          feedbackEl.className = 'feedback incorrect';
+          feedbackEl.textContent = currentLang === 'en' ? "Please select one Task and one Device first!" : "කරුණාකර පළමුව එක් කාර්යයක් සහ එක් උපකරණයක් තෝරන්න!";
+          return;
+      }
+
+      const taskMatch = selectedTask.getAttribute('data-match');
+      const deviceValue = selectedDevice.getAttribute('data-device').replace('-2', ''); 
+
+      if (taskMatch === deviceValue) {
+          feedbackEl.className = 'feedback correct';
+          feedbackEl.textContent = currentLang === 'en' ? "Correct Match! You earned 20 Stars!" : "නිවැරදි ගැලපීම! ඔබ තරු 20ක් දිනා ගත්තා!";
+          updateScore(20);
+
+          selectedTask.classList.remove('selected');
+          selectedDevice.classList.remove('selected');
+          selectedTask.classList.add('correct-match');
+          selectedDevice.classList.add('correct-match');
+          
+          quiz1SolvedCount++;
+          
+          selectedTask = null;
+          selectedDevice = null;
+          
+          if (quiz1SolvedCount === 5) {
+              feedbackEl.textContent = currentLang === 'en' ? "All 5 matches complete! Mission success!" : "ගැලපීම් 5ම සම්පූර්ණයි! මෙහෙයුම සාර්ථකයි!";
+          }
+      } else {
+          feedbackEl.className = 'feedback incorrect';
+          feedbackEl.textContent = currentLang === 'en' ? "Wrong Buddy! Try another pair." : "වැරදි යාළුවා! වෙනත් යුගලයක් උත්සාහ කරන්න.";
+          selectedTask.classList.remove('selected');
+          selectedDevice.classList.remove('selected');
+          selectedTask = null;
+          selectedDevice = null;
+      }
+    }
+
+    // --- Quiz 2: Drag and Drop Logic (5 Questions) ---
+
+    let solved2Count = 0;
+    
+    document.addEventListener('dragstart', function(event) {
+      if (event.target.classList.contains('drag-item') && !event.target.classList.contains('drag-correct')) {
+        event.dataTransfer.setData('text/plain', event.target.getAttribute('data-value'));
+        event.dataTransfer.setData('text/text', event.target.textContent);
+        event.target.classList.add('dragging');
+      } else {
+        event.preventDefault(); // Do not allow dragging if already correct
+      }
+    });
+
+    document.addEventListener('dragend', function(event) {
+      event.target.classList.remove('dragging');
+    });
+
+    function allowDrop(event) {
+      event.preventDefault();
+      const dropSlot = event.target;
+      if (dropSlot.classList.contains('drop-slot') && !dropSlot.classList.contains('correct')) {
+         dropSlot.classList.add('drag-over');
+      }
+    }
+    
+    function dragEnter(event) {
+      const dropSlot = event.target;
+      if (dropSlot.classList.contains('drop-slot') && !dropSlot.classList.contains('correct')) {
+         dropSlot.classList.add('drag-over');
+      }
+    }
+
+    function dragLeave(event) {
+      event.preventDefault();
+      event.target.classList.remove('drag-over');
+    }
+
+    function drop(event) {
+      event.preventDefault();
+      const dropSlot = event.target;
+      dropSlot.classList.remove('drag-over');
+
+      if (!dropSlot.classList.contains('drop-slot') || dropSlot.classList.contains('correct')) return;
+
+      const droppedValue = event.dataTransfer.getData('text/plain');
+      const droppedText = event.dataTransfer.getData('text/text');
+      const correctValue = dropSlot.closest('.fill-in-sentence').getAttribute('data-answer');
+      const dragItem = document.querySelector(`.drag-item[data-value="${droppedValue}"]`);
+      const sentenceEl = dropSlot.closest('.fill-in-sentence');
+
+      // Prevent dropping the same word in two different slots
+      const existingDroppedItem = document.querySelector(`.fill-in-sentence[data-dropped-value="${droppedValue}"]`);
+      if (existingDroppedItem && existingDroppedItem !== sentenceEl) return;
+
+      // Clean up the previously dropped item if one exists in this slot
+      if (sentenceEl.dataset.droppedValue) {
+          const oldDragItem = document.querySelector(`.drag-item[data-value="${sentenceEl.dataset.droppedValue}"]`);
+          if (oldDragItem && !oldDragItem.classList.contains('drag-correct')) oldDragItem.style.opacity = '1';
+      }
+
+      // Update the slot text and store the value
+      dropSlot.textContent = droppedText;
+      sentenceEl.dataset.droppedValue = droppedValue;
+      sentenceEl.dataset.droppedText = droppedText;
+      
+      // Mark the new original drag item as "used" (visually grey out)
+      if (dragItem && !dragItem.classList.contains('drag-correct')) dragItem.style.opacity = '0.5';
+
+      // Remove previous styling from the slot
+      dropSlot.classList.remove('incorrect');
+    }
+
+    function checkQuiz2() {
+      let correctCount = 0;
+      const questions = document.querySelectorAll('.fill-in-sentence');
+      const feedbackEl = document.getElementById('quiz2-feedback');
+      feedbackEl.style.display = 'block';
+
+      let newlyCorrect = 0;
+
+      questions.forEach(q => {
+        const dropSlot = q.querySelector('.drop-slot');
+        const droppedValue = q.dataset.droppedValue;
+        const correctValue = q.getAttribute('data-answer');
+
+        if (droppedValue) {
+          if (droppedValue === correctValue) {
+            if (!q.dataset.solved) {
+                newlyCorrect++;
+                q.dataset.solved = 'true';
+            }
+            dropSlot.classList.add('correct');
+            dropSlot.classList.remove('incorrect');
+            correctCount++;
+            
+            // Lock the correct drag item
+            const correctDragItem = document.querySelector(`.drag-item[data-value="${droppedValue}"]`);
+            if(correctDragItem) {
+                correctDragItem.classList.add('drag-correct');
+                correctDragItem.style.opacity = '1';
+            }
+
+          } else {
+            dropSlot.classList.add('incorrect');
+            dropSlot.classList.remove('correct');
+          }
+        } else {
+            // No drop
+            dropSlot.classList.remove('incorrect');
+            dropSlot.classList.remove('correct');
+        }
+      });
+      
+      if (newlyCorrect > 0) {
+        updateScore(newlyCorrect * 15); // 15 points per question
+      }
+
+      if (correctCount === 5) {
+        feedbackEl.className = 'feedback correct';
+        feedbackEl.textContent = currentLang === 'en' ? `Perfect! All 5 power words are correct! (+75 Stars)` : `සුපිරි! බල වචන 5ම නිවැරදියි! (+තරු 75)`;
+      } else {
+        feedbackEl.className = 'feedback incorrect';
+        feedbackEl.textContent = currentLang === 'en' ? `You got ${correctCount} out of 5 correct. Check the ones that are red and try again!` : `ඔබ 5න් ${correctCount}ක් නිවැරදි කර ඇත. රතු ඒවා පරීක්ෂා කර නැවත උත්සාහ කරන්න!`;
+      }
+    }
+    
+    // --- Quiz 3: Ordering Logic (1 Question) ---
+
+    function checkQuiz3() {
+      const listItems = document.querySelectorAll('#order-list li');
+      const actualOrder = Array.from(listItems).map(li => li.getAttribute('data-value'));
+      const correctOrder = ["Desktop", "Laptop", "Tablet", "Smartphone"];
+
+      const feedbackEl = document.getElementById('quiz3-feedback');
+      feedbackEl.style.display = 'block';
+
+      if (actualOrder.every((value, index) => value === correctOrder[index])) {
+        feedbackEl.className = 'feedback correct';
+        feedbackEl.textContent = currentLang === 'en' ? "Perfect Order! You understand portability! (+100 Stars!)" : "නිවැරදි පිළිවෙල! ඔබ රැගෙන යා හැකි බව තේරුම් ගත්තා! (+තරු 100!)";
+        updateScore(100);
+      } else {
+        feedbackEl.className = 'feedback incorrect';
+        feedbackEl.textContent = currentLang === 'en' ? "Order is wrong. Remember: Big is least portable (Top), small is most portable (Bottom). Try again!" : "පිළිවෙල වැරදියි. මතක තබා ගන්න: විශාලතම දේ රැගෙන යාමට අපහසුයි (ඉහළ), කුඩාම දේ පහසුයි (පහළ). නැවත උත්සාහ කරන්න!";
+      }
+    }
+
+    function moveUp(item) {
+      const prev = item.previousElementSibling;
+      if (prev) item.parentNode.insertBefore(item, prev);
+    }
+    
+    function moveDown(item) {
+        const next = item.nextElementSibling;
+        if (next) item.parentNode.insertBefore(next, item);
+    }
+
+    function updateListItemControls() {
+      document.querySelectorAll('#order-list li').forEach(li => {
+          li.querySelectorAll('.order-controls').forEach(control => control.remove());
+
+          const controlsDiv = document.createElement('div');
+          controlsDiv.className = 'order-controls';
+          
+          const upBtn = document.createElement('button');
+          upBtn.textContent = currentLang === 'en' ? '⬆️ Up' : '⬆️ උඩ';
+          upBtn.onclick = (e) => { e.preventDefault(); moveUp(li); };
+
+          const downBtn = document.createElement('button');
+          downBtn.textContent = currentLang === 'en' ? '⬇️ Down' : '⬇️ යට';
+          downBtn.onclick = (e) => { e.preventDefault(); moveDown(li); };
+
+          controlsDiv.appendChild(upBtn);
+          controlsDiv.appendChild(downBtn);
+          li.appendChild(controlsDiv);
+          
+          li.firstChild.nodeValue = li.getAttribute(`data-${currentLang}`);
+      });
+    }
+
+    // --- Quiz 4: True/False Logic (10 Questions) ---
+    
+    function setupTFQuestions() {
+      document.querySelectorAll('#quiz4-questions .tf-question').forEach(q => {
+        if (q.querySelector('.tf-buttons')) return;
+
+        const textNode = document.createTextNode(q.getAttribute(`data-${currentLang}`));
+        q.prepend(textNode);
+        
+        const btnDiv = document.createElement('div');
+        btnDiv.className = 'tf-buttons';
+        
+        const trueBtn = document.createElement('button');
+        trueBtn.textContent = 'True';
+        trueBtn.onclick = (e) => handleTFClick(q, 'True', e.target);
+        
+        const falseBtn = document.createElement('button');
+        falseBtn.textContent = 'False';
+        falseBtn.onclick = (e) => handleTFClick(q, 'False', e.target);
+        
+        btnDiv.appendChild(trueBtn);
+        btnDiv.appendChild(falseBtn);
+        q.appendChild(btnDiv);
+      });
+    }
+
+    function updateTFButtons() {
+        document.querySelectorAll('#quiz4-questions .tf-question').forEach(q => {
+            const buttons = q.querySelectorAll('.tf-buttons button');
+            if (buttons.length === 2) {
+                buttons[0].textContent = currentLang === 'en' ? 'True' : 'නිවැරදි';
+                buttons[1].textContent = currentLang === 'en' ? 'False' : 'වැරදි';
+            }
+        });
+    }
+
+    function handleTFClick(q, guess, clickedBtn) {
+        if (q.solved) return;
+        q.guess = guess;
+        q.querySelectorAll('button').forEach(btn => btn.classList.remove('tf-selected'));
+        clickedBtn.classList.add('tf-selected');
+    }
+
+    function checkQuiz4() {
+        let correctCount = 0;
+        let solvedCount = 0;
+        const questions = document.querySelectorAll('#quiz4-questions .tf-question');
+        const feedbackEl = document.getElementById('quiz4-feedback');
+        feedbackEl.style.display = 'block';
+
+        let newlyCorrect = 0;
+
+        questions.forEach(q => {
+            if (q.solved) solvedCount++;
+            const answer = q.getAttribute('data-answer');
+            const buttons = q.querySelectorAll('button');
+            
+            if (q.guess) {
+                if (q.guess === answer && !q.solved) {
+                    newlyCorrect++;
+                    q.solved = true;
+                    q.style.color = '#48bb78';
+                    buttons.forEach(btn => {
+                        btn.classList.remove('tf-selected');
+                        if (btn.textContent.includes(q.guess)) btn.classList.add('tf-correct');
+                        btn.disabled = true;
+                    });
+                } else if (q.guess !== answer && !q.solved) {
+                    q.style.color = '#f56565';
+                    q.querySelectorAll('button').forEach(btn => btn.classList.remove('tf-incorrect')); 
+                    buttons.forEach(btn => {
+                        if (btn.textContent.includes(q.guess)) btn.classList.add('tf-incorrect');
+                    });
+                }
+            }
+        });
+        
+        if (newlyCorrect > 0) updateScore(newlyCorrect * 10);
+        
+        const totalCorrect = solvedCount + newlyCorrect;
+        feedbackEl.className = totalCorrect === questions.length ? 'feedback correct' : 'feedback incorrect';
+        feedbackEl.textContent = currentLang === 'en' ? `You got ${totalCorrect} out of 10 correct! (+${newlyCorrect * 10} Stars)` : `ඔබ 10න් ${totalCorrect}ක් නිවැරදි කර ඇත! (+තරු ${newlyCorrect * 10})`;
+    }
+
+    // --- Quiz 5: Multiple Choice Logic (4 Questions) ---
+
+    function setupMCQuestions() {
+        document.querySelectorAll('#quiz5-questions .mc-option').forEach(q => {
+            if (q.firstChild && q.firstChild.nodeType !== 3) {
+                 const textNode = document.createTextNode(q.getAttribute(`data-${currentLang}-q`));
+                 q.prepend(textNode);
+            }
+            
+            q.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (q.solved) return;
+                    q.querySelectorAll('button').forEach(b => b.classList.remove('mc-selected'));
+                    this.classList.add('mc-selected');
+                    q.guess = this.getAttribute('data-value');
+                });
+            });
+        });
+    }
+
+    function checkQuiz5() {
+        let correctCount = 0;
+        let newlyCorrect = 0;
+        const questions = document.querySelectorAll('#quiz5-questions .mc-option');
+        const feedbackEl = document.getElementById('quiz5-feedback');
+        feedbackEl.style.display = 'block';
+        
+        questions.forEach(q => {
+            const answer = q.getAttribute('data-answer');
+            
+            if (q.solved) {
+                correctCount++;
+                return;
+            }
+
+            if (q.guess) {
+                if (q.guess === answer) {
+                    correctCount++;
+                    newlyCorrect++;
+                    q.solved = true;
+                    q.querySelectorAll(`button[data-value="${answer}"]`).forEach(btn => {
+                      btn.classList.add('mc-correct');
+                      btn.disabled = true;
+                    });
+                } else {
+                    q.querySelectorAll('button').forEach(btn => btn.classList.remove('mc-incorrect'));
+                    q.querySelectorAll(`button[data-value="${q.guess}"]`).forEach(btn => btn.classList.add('mc-incorrect'));
+                }
+            }
+        });
+        
+        if (newlyCorrect > 0) updateScore(newlyCorrect * 25);
+
+        const allSolved = correctCount === questions.length;
+        feedbackEl.className = allSolved ? 'feedback correct' : 'feedback incorrect';
+        feedbackEl.textContent = currentLang === 'en' 
+            ? `You got ${correctCount} correct! Total solved: ${correctCount} out of 4. (+${newlyCorrect * 25} Stars)`
+            : `ඔබ ${correctCount}ක් නිවැරදි කර ඇත! සම්පූර්ණ නිවැරදි: 4න් ${correctCount}කි. (+තරු ${newlyCorrect * 25})`;
+    }
+
+    // --- Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initial shuffle of the ordering quiz (Quiz 3)
+      const ul = document.getElementById('order-list');
+      const items = Array.from(ul.children);
+      items.sort(() => Math.random() - 0.5);
+      items.forEach(item => ul.appendChild(item));
+
+      // 2. Setup Quizzes that require prepending text nodes
+      setupTFQuestions();
+      setupMCQuestions();
+
+      // 3. Initialize language to English (will also render quiz 2 slots)
+      updateBilingualContent(); 
+    });
+  </script>
+</body>
+</html>
